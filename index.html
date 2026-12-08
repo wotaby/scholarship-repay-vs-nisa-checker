@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奨学金 繰上返還 vs 新NISA チェッカー</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>奨学金「繰上返還 vs 新NISA」チェッカー</h1>
+<p class="disc" id="disclaimer">本ツールは金融商品取引法上の投資助言ではありません。想定年利・理論値・生活防衛資金の目安はすべて<span class="ref">参考目安</span>であり、将来の運用成果を保証しません。最終判断はご自身で、JASSO等の公式情報を確認のうえ行ってください。</p>
+<form id="f" autocomplete="off">
+<label>奨学金タイプ<select id="type"><option value="1">第一種（無利子）</option><option value="2" selected>第二種（利子付）</option><option value="3">第二種・増額貸与</option></select></label>
+<label>適用年利（%）<span class="ref">参考目安</span><input id="rate" type="number" step="0.001" min="0" value="3.000"></label>
+<p class="hint">令和8年度 利率固定方式の上限3.0%（増額貸与は最大3.322%）。実際の適用利率は返還誓約書等で確認し、手動で上書きしてください。</p>
+<label>残高（円）<input id="balance" type="number" min="0" value="3000000"></label>
+<label>残返還期間（年）<input id="years" type="number" min="0" step="0.5" value="15"></label>
+<label>保証制度<select id="guarantee"><option value="jinteki">人的保証</option><option value="kikan">機関保証</option></select></label>
+<label>余裕資金の使い方<select id="mode"><option value="lump">一括</option><option value="monthly">毎月</option></select></label>
+<label id="lumpw">余裕資金・一括（円）<input id="lump" type="number" min="0" value="500000"></label>
+<label id="monthlyw" hidden>余裕資金・毎月（円）<input id="monthly" type="number" min="0" value="10000"></label>
+<label>想定年利（%）<span class="ref">参考目安</span><input id="yield" type="number" step="0.1" min="0" value="4.0"></label>
+<label>口座区分<select id="account"><option value="nisa">新NISA（非課税）</option><option value="tokutei">特定口座（20.315%課税）</option></select></label>
+<label>手元預貯金（円）<input id="cash" type="number" min="0" value=""></label>
+<label>月生活費（円）<input id="expense" type="number" min="0" value=""></label>
+<label>防衛月数（目安3〜6ヶ月）<input id="emergencyMonths" type="number" min="1" step="1" value="3"></label>
+<button type="button" id="reset">初期値に戻す</button>
+</form>
+<section id="result" aria-live="polite">
+<div id="badge" class="badge"></div>
+<div id="emerg" class="warn" hidden></div>
+<div id="alerts"></div>
+<table id="tbl"><tbody>
+<tr><th>毎月返還額</th><td id="rM"></td></tr>
+<tr><th>期間短縮</th><td id="rShort"></td></tr>
+<tr><th>軽減利息</th><td id="rSaved"></td></tr>
+<tr><th>繰上ルート 最終純資産</th><td id="rA"></td></tr>
+<tr><th>投資ルート 最終純資産</th><td id="rB"></td></tr>
+<tr><th>差額（投資−繰上）</th><td id="rD"></td></tr>
+<tr><th>損益分岐利回り<span class="ref">参考目安</span></th><td id="rBE"></td></tr>
+</tbody></table>
+<ul id="notes"></ul>
+</section>
+</main><script src="calc.js"></script><script src="app.js"></script></body></html>
